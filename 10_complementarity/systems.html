@@ -844,11 +844,15 @@ window.Quarto = {
 \mathbf 0&amp;\leq \bm u(t) \perp \bm y(t) \geq \mathbf 0.
 \end{aligned}} \tag{1}</span></span></p>
 <div id="exm-electrical-circuit-as-LCS" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Electrical circuit with a diode as an LCS)</strong></span> &nbsp;</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/electrical_circuit_RLCD.png" class="img-fluid figure-img" style="width:40.0%"></p>
-<figcaption>Electrical circuit to be modelled as an LCS</figcaption>
+<p><span class="theorem-title"><strong>Example 1 (Electrical circuit with a diode as an LCS)</strong></span> Consider the electrical circuit in <a href="#fig-electrical-circuit" class="quarto-xref">Fig.&nbsp;1</a>, which consists of a resistor, an inductor, a capacitor and a diode. The diode is idealized and its volt-ampere characteristics are shown in <a href="#fig-va-characteristics-diode" class="quarto-xref">Fig.&nbsp;2</a>.</p>
+<div id="fig-electrical-circuit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-electrical-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/electrical_circuit_RLCD.png" class="img-fluid figure-img" style="width:40.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-electrical-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Electrical circuit to be modelled as an LCS
+</figcaption>
 </figure>
 </div>
 <p>Note the upside-down orientation of the voltage and the current for the capacitor – we wanted the diode current identical to the capacitor current.</p>
@@ -863,24 +867,36 @@ i_L' &amp;= -\frac{1}{LC}q_C - \frac{1}{L}u_D\\
 q_C' &amp;= i_L - \frac{1}{RC} q_C - \frac{1}{R} u_D.
 \end{aligned}</span></p>
 <p>The idealized volt-ampere characteristics of the diode is</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/va_characteristics_diode.png" class="img-fluid figure-img" style="width:40.0%"></p>
-<figcaption>Ideal volt-ampere characteristic of a diode</figcaption>
+<div id="fig-va-characteristics-diode" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-va-characteristics-diode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/va_characteristics_diode.png" class="img-fluid figure-img" style="width:40.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-va-characteristics-diode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Ideal volt-ampere characteristic of a diode
+</figcaption>
 </figure>
 </div>
 <p>Flipping the axes to get the current as the horizontal axis, we get</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/av_characteristics_diode.png" class="img-fluid figure-img" style="width:40.0%"></p>
-<figcaption>Flipped volt-ampere characteristic of a diode</figcaption>
+<div id="fig-av-characteristics-diode-flipped1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-av-characteristics-diode-flipped1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/av_characteristics_diode.png" class="img-fluid figure-img" style="width:40.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-av-characteristics-diode-flipped1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Flipped volt-ampere characteristic of a diode
+</figcaption>
 </figure>
 </div>
 <p>Finally, after introducing an auxiliary variable (the reverse voltage of the diode) <span class="math inline">\bar u_D = -u_D</span> , we get the desired dependence</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/av_characteristics_diode_reverted_voltage.png" class="img-fluid figure-img" style="width:40.0%"></p>
-<figcaption>Yet another reformatted VA characteristic of a diode</figcaption>
+<div id="fig-av-characteristics-diode-flipped2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-av-characteristics-diode-flipped2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/av_characteristics_diode_reverted_voltage.png" class="img-fluid figure-img" style="width:40.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-av-characteristics-diode-flipped2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Yet another reformatted VA characteristic of a diode
+</figcaption>
 </figure>
 </div>
 <p>which can be modelled as a complementarity constraint<br>
@@ -925,14 +941,14 @@ i_L \\ q_C
 \end{aligned}</span></p>
 </div>
 <div id="exm-mass-spring-damper-as-LCS" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Mass-spring system with a hard stop as a linear complementarity system)</strong></span> Two carts moving horitontally (left or right) are interconnected through a spring. The left cart is also interconnected with the wall through a another spring. Furthemore, the motion of the left cart is constrained in that there is a <em>hard stop</em> that prevents the cart from moving further to the left. Another natural constraint is that the right cart cannot get to the left of the other vehicle. The setup is shown in <a href="#fig-mass-spring-hard-stop" class="quarto-xref">Fig.&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Example 2 (Mass-spring system with a hard stop as a linear complementarity system)</strong></span> Two carts moving horitontally (left or right) are interconnected through a spring. The left cart is also interconnected with the wall through a another spring. Furthemore, the motion of the left cart is constrained in that there is a <em>hard stop</em> that prevents the cart from moving further to the left. Another natural constraint is that the right cart cannot get to the left of the other vehicle. The setup is shown in <a href="#fig-mass-spring-hard-stop" class="quarto-xref">Fig.&nbsp;5</a>.</p>
 <div id="fig-mass-spring-hard-stop" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mass-spring-hard-stop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/mass_spring-hard_stop.png" class="img-fluid figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mass-spring-hard-stop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Mass-spring system with a hard stop to be modelled as a LCS
+Figure&nbsp;5: Mass-spring system with a hard stop to be modelled as a LCS
 </figcaption>
 </figure>
 </div>
@@ -975,70 +991,78 @@ and it is positive if and only if the left cart hits the hard stop<br>
 </section>
 <section id="complementarity-system-as-a-feedback-interconnection" class="level2">
 <h2 class="anchored" data-anchor-id="complementarity-system-as-a-feedback-interconnection">Complementarity system as a feedback interconnection</h2>
-<p>A complementarity system <a href="#eq-linear-complementarity-system" class="quarto-xref">Eq.&nbsp;1</a> can be seen as a feedback interconnection of a linear system and a complementarity constraint.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/complementarity_in_feedback.png" class="img-fluid figure-img" style="width:30.0%"></p>
-<figcaption>Complementarity system as a feedback interconnection</figcaption>
+<p>A complementarity system (<a href="#eq-linear-complementarity-system" class="quarto-xref">1</a>) can be seen as a feedback interconnection of a linear system and a complementarity constraint as in <a href="#fig-complementarity-system-as-feedback" class="quarto-xref">Fig.&nbsp;6</a>.</p>
+<div id="fig-complementarity-system-as-feedback" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-complementarity-system-as-feedback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/complementarity_in_feedback.png" class="img-fluid figure-img" style="width:30.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-complementarity-system-as-feedback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Complementarity system as a feedback interconnection
+</figcaption>
 </figure>
 </div>
 </section>
 <section id="complementarity-systems-vs-pwa-and-max-plus-linear-systems" class="level2">
 <h2 class="anchored" data-anchor-id="complementarity-systems-vs-pwa-and-max-plus-linear-systems">Complementarity systems vs PWA and max-plus linear systems</h2>
-<p>Consider the feedback interconnection of a dynamical system and the max(y,u) function in the feedback loop as in <a href="#fig-max-in-feedback" class="quarto-xref">Fig.&nbsp;2</a>.</p>
+<p>Consider the feedback interconnection of a dynamical system and the max(y,u) function in the feedback loop as in <a href="#fig-max-in-feedback" class="quarto-xref">Fig.&nbsp;7</a>.</p>
 <div id="fig-max-in-feedback" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-max-in-feedback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/max_in_feedback.png" class="img-fluid figure-img" style="width:30.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-max-in-feedback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Feedback interconnection of a dynamical system and a nonlinearity
+Figure&nbsp;7: Feedback interconnection of a dynamical system and a nonlinearity
 </figcaption>
 </figure>
 </div>
 <p>We now express the original <span class="math inline">y</span> as a difference of two nonnegative variable satisfying the complementarity constraint <span class="math display">y = y^+ - y^-,\quad 0 \leq y^+ \bot y^- \geq 0.</span></p>
 <p>The motivation for this was that with the new variables <span class="math inline">y^+</span> and <span class="math inline">y^-</span>, the max function can be expressed as <span class="math display">\max(y,0) = \max(y^+ - y^-, 0) = y^+.</span></p>
-<p>Now, set <span class="math display">y^+ = u</span> and then <span class="math display">y = u - y^-,</span> from which <span class="math display">y^- = u - y</span> and therefore the original feedback interconnection can be rewritten as</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/max_as_complementarity_in_feedback.png" class="img-fluid figure-img" style="width:30.0%"></p>
-<figcaption>Feedback interconnection equivalent to the one with max(y,0)</figcaption>
+<p>Now, set <span class="math display">y^+ = u</span> and then <span class="math display">y = u - y^-,</span> from which <span class="math display">y^- = u - y</span> and therefore the original feedback interconnection can be rewritten as in <a href="#fig-max-as-complementarity-in-feedback" class="quarto-xref">Fig.&nbsp;8</a>.</p>
+<div id="fig-max-as-complementarity-in-feedback" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-max-as-complementarity-in-feedback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/max_as_complementarity_in_feedback.png" class="img-fluid figure-img" style="width:30.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-max-as-complementarity-in-feedback-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Feedback interconnection equivalent to the one with max(y,0)
+</figcaption>
 </figure>
 </div>
 </section>
 <section id="more-complicated-pwa-functions-in-feedback" class="level2">
 <h2 class="anchored" data-anchor-id="more-complicated-pwa-functions-in-feedback">More complicated PWA functions in feedback</h2>
-<p>The function <span class="math inline">\max(y,0)</span> that we have just considered is a very simple piecewise affine (PWA) function. But we can consider more complicated PWA functions. Only a little bit complicated PWA function is in <a href="#fig-shifted-pwa" class="quarto-xref">Fig.&nbsp;3</a>.</p>
+<p>The function <span class="math inline">\max(y,0)</span> that we have just considered is a very simple piecewise affine (PWA) function. But we can consider more complicated PWA functions. Only a little bit complicated PWA function is in <a href="#fig-shifted-pwa" class="quarto-xref">Fig.&nbsp;9</a>.</p>
 <div id="fig-shifted-pwa" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-shifted-pwa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/shifted_1_pwa.png" class="img-fluid figure-img" style="width:40.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shifted-pwa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: A simple piecewise affine function
+Figure&nbsp;9: A simple piecewise affine function
 </figcaption>
 </figure>
 </div>
 <p>The function is defined by shifting and scaling the original <span class="math inline">\max(y,0)</span> function: <span class="math display">u(y) = k_1 \max(y-y_1,0) = \max(k_1(y-y_1),0).</span></p>
-<p>We can now enforce complementarity based on this function in the feedback loop, see <a href="#fig-shifted-pwa-as-complementarity" class="quarto-xref">Fig.&nbsp;4</a>.</p>
+<p>We can now enforce complementarity based on this function in the feedback loop, see <a href="#fig-shifted-pwa-as-complementarity" class="quarto-xref">Fig.&nbsp;10</a>.</p>
 <div id="fig-shifted-pwa-as-complementarity" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-shifted-pwa-as-complementarity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/shifted_1_pwa_as_complementarity.png" class="img-fluid figure-img" style="width:30.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shifted-pwa-as-complementarity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Feedback system with a shifted PWA function modelled as complementarity constraint
+Figure&nbsp;10: Feedback system with a shifted PWA function modelled as complementarity constraint
 </figcaption>
 </figure>
 </div>
-<p>This procedure can be extended towards PWA functions composed of several segments, see <a href="#fig-several-pwa" class="quarto-xref">Fig.&nbsp;5</a>.</p>
+<p>This procedure can be extended towards PWA functions composed of several segments, see <a href="#fig-several-pwa" class="quarto-xref">Fig.&nbsp;11</a>.</p>
 <div id="fig-several-pwa" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-several-pwa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/shifted_2_pwa.png" class="img-fluid figure-img" style="width:40.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-several-pwa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: PWA function with multiple segments
+Figure&nbsp;11: PWA function with multiple segments
 </figcaption>
 </figure>
 </div>
@@ -1047,14 +1071,14 @@ u(y) &amp;= k_0 y + u_0 + (k_1-k_0) \max(y-y_1,0) \\
 &amp;\qquad + (k_2-k_1) \max(y-y_2,0)\\
 &amp;= k_0 y + u_0 + \underbrace{\max((k_1-k_0)(y-y_1),0)}_{u_1}\\
 &amp;\qquad + \underbrace{\max((k_2-k_1)(y-y_2),0)}_{u_2}
-\end{aligned}</span> and the feedback interconnection now contain several parallel paths with complementarity constraints as in <a href="#fig-several-pwa-as-complementarity" class="quarto-xref">Fig.&nbsp;6</a></p>
+\end{aligned}</span> and the feedback interconnection now contain several parallel paths with complementarity constraints as in <a href="#fig-several-pwa-as-complementarity" class="quarto-xref">Fig.&nbsp;12</a></p>
 <div id="fig-several-pwa-as-complementarity" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-several-pwa-as-complementarity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/shifted_2_pwa_as_complementarity.png" class="img-fluid figure-img" style="width:40.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-several-pwa-as-complementarity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Feedback system with multiple-segment PWA modelled as complementarity constraints
+Figure&nbsp;12: Feedback system with multiple-segment PWA modelled as complementarity constraints
 </figcaption>
 </figure>
 </div>

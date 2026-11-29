@@ -980,7 +980,7 @@ Expression graph
    │     └─ Convex.NegateAtom (affine; real)
    │        └─ …
    ├─ PSD constraint (convex)
-   │  └─ 2×2 real variable (id: 882…484)
+   │  └─ 2×2 real variable (id: 173…527)
    ⋮</code></pre>
 </div>
 </div>
@@ -1067,7 +1067,7 @@ Figure&nbsp;2: Invariant ellipses for the two subsystems superposed on the state
 <p>So far we considered quadratic Lyapunov functions – and it may be useful to display their prescription explicitly in the scalar form <span class="math display">\begin{aligned}
 V(\bm x) &amp;= \bm x^\top \bm P \bm x\\
 &amp;= \begin{bmatrix}x_1 &amp; x_2\end{bmatrix} \begin{bmatrix} p_{11} &amp; p_{12}\\ p_{12} &amp; p_{22}\end{bmatrix} \begin{bmatrix}x_1\\ x_2\end{bmatrix}\\
-&amp;= p_{11}x_1^2 + 2p_{12}x_1x_2 + p_{22}x_2
+&amp;= p_{11}x_1^2 + 2p_{12}x_1x_2 + p_{22}x_2^2
 \end{aligned}</span> to show that, indeed, a quadratic Lyapunov function is a (multivariate) quadratic polynomial.</p>
 <p>Now, if quadratic polynomials are not enough, it is natural to consider polynomials of a higher degree. The crucial question is, however: how do we enforce positive definiteness?</p>
 </section>
@@ -1202,7 +1202,7 @@ Expression graph
   subject to
    ├─ == constraint (affine)
    │  └─ + (affine; real)
-   │     ├─ real variable (id: 540…828)
+   │     ├─ real variable (id: 161…032)
    │     └─ [-2;;]
    ├─ == constraint (affine)
    │  └─ + (affine; real)
@@ -1215,7 +1215,7 @@ Expression graph
    │     ├─ * (affine; real)
    │     │  ├─ …
    │     │  └─ …
-   │     ├─ real variable (id: 104…260)
+   │     ├─ real variable (id: 129…573)
    │     └─ [1;;]
    ⋮</code></pre>
 </div>

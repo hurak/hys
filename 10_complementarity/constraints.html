@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 @media print {
   html {
     color-scheme: light only;
@@ -924,8 +959,8 @@ Figure&nbsp;1: The set of solutions satisfying a complementarity constraint
 <p>where <span class="math inline">l</span> and <span class="math inline">u</span> are vectors of lower and upper bounds, respectively, and <span class="math inline">f(x)</span> is a vector function which reads that</p>
 <ul>
 <li>if <span class="math inline">x</span> is strictly within the interval, that is, <span class="math inline">l &lt; x &lt; u</span> , then <span class="math inline">f(x)=0</span>,</li>
-<li>if <span class="math inline">x= l</span> , then <span class="math inline">f(x)\geq 0</span>,</li>
-<li>if <span class="math inline">x= u</span> , then <span class="math inline">f(x)\leq 0</span>,</li>
+<li>if <span class="math inline">f(x) &gt; 0</span>, then <span class="math inline">x= l</span>,</li>
+<li>if <span class="math inline">f(x) &lt; 0</span>, then <span class="math inline">x= u</span>,</li>
 </ul>
 <p>with elementwise interpretation in the vector case.</p>
 </section>
@@ -979,11 +1014,31 @@ or show that no such <span class="math inline">\bm x</span> exists.</p>
 <p>If <span class="math inline">\mathbf F(\bm x) = \nabla f(\bm x)</span> , VI is a convex optimization problem, that is, the problem of finding a vector <span class="math inline">\bm x\in\mathcal K</span> such that</p>
 <p><span class="math display">\langle \nabla f(\bm x), \bm y-\bm x \rangle \geq 0 \quad \forall \bm y\in\mathcal K.</span></p>
 <p>But there may also be <span class="math inline">\mathbf F(\bm x)</span> that is not the gradient of any function <span class="math inline">f(\bm x)</span>. In this regards, VI is a broader class of problems than convex optimization.</p>
+<div id="exm-variational-inequality-not-gradient" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1</strong></span> Consider the vector function <span class="math display">F(x) = \begin{bmatrix}22x_1-2x_2+6x_3-4 \\ 2x_1 + 2x_2\\ 6x_1 + 2x_3\end{bmatrix}</span> defined on the set <span class="math display">\mathcal{K} = \{ \bm x \in \mathbb R^3 \mid x_1 - x_2 \geq 1, -3x_1-x_3 \geq -4, 2x_1+2x_2+x_3=0, -6\leq x_i \leq 6\}</span></p>
+<p>The function <span class="math inline">F(x)</span> is not a gradient of any function as we can see from the Jacobian of <span class="math inline">F(x)</span>, which is not symmetric:</p>
+<div id="2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Symbolics</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">@variables</span> x₁ x₂ x₃</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> [<span class="fl">22</span>x₁ <span class="op">-</span> <span class="fl">2</span>x₂ <span class="op">+</span> <span class="fl">6</span>x₃ <span class="op">-</span> <span class="fl">4</span>;</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2</span>x₁ <span class="op">+</span> <span class="fl">2</span>x₂;</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">6</span>x₁ <span class="op">+</span> <span class="fl">2</span>x₃]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> Symbolics.<span class="fu">jacobian</span>(F, [x₁, x₂, x₃])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>3×3 Matrix{Num}:
+ 22  -2  6
+  2   2  0
+  6   0  2</code></pre>
+</div>
+</div>
+</div>
 <p>The reason why we include this problem class here is that if <span class="math inline">\mathcal K</span> is a nonnegative orthant <span class="math inline">\mathbb R_{++}^n</span>, that is, <span class="math inline">x_i \geq 0, \; i=1, \ldots, n</span> , then the VI specializes to finding <span class="math inline">\bm x\geq \mathbf 0</span> such that <span class="math display">\langle \mathbf F(\bm x), \bm y-\bm x \rangle \geq 0 \quad \forall \bm y\geq \mathbf 0,</span> and it can be shown that it is equivalent to the NCP or LCP, depending on <span class="math inline">\mathbf F()</span>.</p>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\bm y=\bm 0</span>, we get <span class="math inline">\langle \mathbf F(\bm x), -\bm x \rangle \geq 0</span>, which is equivalent to <span class="math inline">\langle \mathbf F(\bm x), \bm x \rangle \leq 0</span>. For <span class="math inline">\bm y = 2\bm x</span>, we get <span class="math inline">\langle \mathbf F(\bm x), \bm x \rangle \geq 0</span>. Reconciling the two inequalities, we get <span class="math inline">\langle \mathbf F(\bm x), \bm x \rangle = 0</span>. Invoking the linearity of the inner product, we get <span class="math inline">\langle \mathbf F(\bm x), \bm y-\bm x \rangle = \langle \mathbf F(\bm x), \bm y\rangle \geq 0 \; \forall \bm y\geq \mathbf 0</span>, from which it follows that <span class="math inline">\mathbf F(\bm x)\geq 0</span>.</p>
 </div>
-<p>Similarly, if <span class="math inline">\mathcal K</span> is a “box” in <span class="math inline">\mathbb R^n</span>, that is, <span class="math inline">-\infty\leq l_i \leq x_i \leq u_i\leq \infty, \; i=1, \ldots, n</span>, then VI is equivalent to the MCP. #TODO: sketch the explanation, if not a full proof.</p>
+<p>Similarly, if <span class="math inline">\mathcal K</span> is a “box” in <span class="math inline">\mathbb R^n</span>, that is, <span class="math inline">-\infty\leq l_i \leq x_i \leq u_i\leq \infty, \; i=1, \ldots, n</span>, then VI is equivalent to the MCP. <!-- #TODO: sketch the explanation, if not a full proof. --></p>
 
 
 </section>

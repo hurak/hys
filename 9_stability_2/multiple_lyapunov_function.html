@@ -1238,11 +1238,11 @@ Figure&nbsp;3: 3D surface plot of the piecewise quadratic Lyapunov function
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>Q₂ <span class="op">=</span> <span class="op">-</span>Q₁  <span class="co"># Region x₁ ≥ 0</span></span>
 <span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">LinearAlgebra</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>constraint₁ <span class="op">=</span> P̄₁ <span class="op">-</span> <span class="fu">α₁*Matrix</span><span class="dt">{Float64}</span>(I, <span class="fl">3</span>, <span class="fl">3</span>) <span class="op">-</span> μ₁<span class="op">*</span>Q₁ <span class="op">⪰</span> <span class="fl">0</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>constraint₂ <span class="op">=</span> Ā₁<span class="ch">'*P̄₁ + P̄₁*Ā₁ + γ₁*Matrix{Float64}(I, 3, 3) + ξ₁*Q₁ ⪯ 0</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>constraint₁ <span class="op">=</span> P̄₁ <span class="op">-</span> <span class="fu">α₁*I</span>(<span class="fl">3</span>) <span class="op">-</span> μ₁<span class="op">*</span>Q₁ <span class="op">⪰</span> <span class="fl">0</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>constraint₂ <span class="op">=</span> Ā₁<span class="ch">'*P̄₁ + P̄₁*Ā₁ + γ₁*I(3) + ξ₁*Q₁ ⪯ 0</span></span>
 <span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>constraint₃ <span class="op">=</span> P̄₂ <span class="op">-</span> <span class="fu">α₂*Matrix</span><span class="dt">{Float64}</span>(I, <span class="fl">3</span>, <span class="fl">3</span>) <span class="op">-</span> μ₂<span class="op">*</span>Q₂ <span class="op">⪰</span> <span class="fl">0</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>constraint₄ <span class="op">=</span> Ā₂<span class="ch">'*P̄₂ + P̄₂*Ā₂ + γ₂*Matrix{Float64}(I, 3, 3) + ξ₂*Q₂ ⪯ 0</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>constraint₃ <span class="op">=</span> P̄₂ <span class="op">-</span> <span class="fu">α₂*I</span>(<span class="fl">3</span>) <span class="op">-</span> μ₂<span class="op">*</span>Q₂ <span class="op">⪰</span> <span class="fl">0</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>constraint₄ <span class="op">=</span> Ā₂<span class="ch">'*P̄₂ + P̄₂*Ā₂ + γ₂*I(3) + ξ₂*Q₂ ⪯ 0</span></span>
 <span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Continuity condition at the switching surface x₁ = 0</span></span>
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>constraint₅ <span class="op">=</span> P̄₁[<span class="fl">2</span>,<span class="fl">2</span>] <span class="op">==</span> P̄₂[<span class="fl">2</span>,<span class="fl">2</span>]</span>
@@ -1292,7 +1292,7 @@ Figure&nbsp;4: State portrait with the piecewise quadratic Lyapunov function’s
 ### Higher-degree polynomial Lyapunov function
 In this example we demonstrate that it is possible to combine the results from this chapter with those of the previous one. Namely, instead of searching for several quadratic Lyapunov-like functions that are then stitched together to form a piecewise quadratic Lyapunov function, we can also try to find a single higher-degree SOS polynomial function that qualifies as a Lyapunov function for both subsystems only on their respective domains.
 
-```lgtfrlu
+```egdvlwk
 #| code-fold: false
 A₁ = [-0.1 -1; 2 -0.1]
 A₂ = [-0.1 -2; 1 -0.1]
@@ -1339,12 +1339,12 @@ JuMP.optimize!(model)
 JuMP.is_solved_and_feasible(model)
 ```
 
-```lgtfrlu
+```egdvlwk
 #| code-fold: false
 L_sos = value(V_sos)
 ```
 
-```lgtfrlu
+```egdvlwk
 #| code-fold: true
 #| label: fig-higher-degree-polynomial-lf
 #| fig-cap: State portrait with the higher-degree SOS polynomial Lyapunov function's sublevel sets superposed
