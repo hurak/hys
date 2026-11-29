@@ -1,6 +1,8 @@
 ---
 title: "Positive polynomial CLF via SOS "
-bibliography: ../references/ref_hybrid.bib
+bibliography: 
+  - ../references/ref_hybrid.bib
+  - ../references/ref_LMI.bib
 format:
     html:
         html-math-method: katex
@@ -12,14 +14,130 @@ crossref:
 engine: julia
 ---
 
-## What if quadratic LF is not enough? 
+We start with an example in which we show it can happen that even if the hybrid (switched) system is stable, there is no common quadratic Lyapunov function.
+
+:::{#exm-no-cqlf}
+## No common quadratic Lyapunov function can be found
+
+We consider a switched system with two modes, linear models that are parameterized by the matrices $\mathbf A_1$ and $\mathbf A_2$:
+``` {julia}
+#| code-fold: false
+#| output: false
+A₁ = [-0.1 -1; 2 -0.1]
+A₂ = [-0.1 -2; 1 -0.1]
+```
+
+The switching curve is given by $x_1=0$, that is, the vertical axis. The state portrait is in @fig-no-cqlf.
+``` {julia}
+#| code-fold: true
+#| label: fig-no-cqlf
+#| fig-cap: "State portrait for the switched system with no common quadratic Lyapunov function"
+
+f₁(x) = A₁*x
+f₂(x) = A₂*x
+f(x) = x[1] <= 0.0 ? f₁(x) : f₂(x)
+
+using CairoMakie
+fig = Figure(size = (600, 600),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "x₁", ylabel = "x₂")
+streamplot!(ax,(x₁,x₂)->Point2f(f([x₁,x₂])), -2.0..2.0, -2.0..2.0, colormap = :magma)
+vlines!(ax,0.0,ymin=-2.0,ymax=2.0, color = :red, linewidth=3)
+fig
+```
+
+The equilibrium (the origin) of this switched system appears stable. 
+
+The individual systems are stable, which we can immediately see by computing the eigenvalues of the matrices $\mathbf A_1$ and $\mathbf A_2$:
+```{julia}
+#| code-fold: false
+using LinearAlgebra
+eigvals(A₁), eigvals(A₂)
+```
+
+We now search for a common quadratic Lyapunov function for both subsystems. We will formulate this search as an LMI feasibility problem.
+
+```{julia}
+#| code-fold: false
+#| output: true
+using Convex, SCS, LinearAlgebra
+X = Semidefinite(2)
+constraint₁ = A₁'*X + X*A₁ ⪯ -I(2)
+constraint₂ = A₂'*X + X*A₂ ⪯ -I(2)
+constraints = [constraint₁, constraint₂]
+problem = satisfy(constraints)
+solve!(problem,SCS.Optimizer,silent=true)
+```
+
+The solver does not find a solution. We are now inclined to conclude that there is no common quadratic Lyapunov function for both subsystems. You may wonder if trying another solver or two could make our conclusion more robust ([Mosek](https://www.mosek.com/products/mosek/) solver interfaced from Julia via [MosekTools.jl](https://github.com/jump-dev/MosekTools.jl) is a recommendable alternative), but we can also try to solve the dual problem to have full trust in the conclusion. 
+
+:::{.callout-note}
+## Dual LMI problem confirms the infeasibility of the primal one
+It is possible to certify infeasibility of the primal optimization problem by certifying feasibility of the dual one. Namely, if there are matrices $\bm R_1\succeq 0$ and $\bm R_2\succeq 0$ such that the following matrix is positive semidefinite
+$$
+\bm R_1\mathbf A_1^\top+\mathbf A_1\bm R_1 + \bm R_2\mathbf A_2^\top+\mathbf A_2\bm R_2 \succeq 0,
+$$
+and not all the three matrices zero, then the primal problem is infeasible (see [@boydLinearMatrixInequalities1994, Section 2.2.1]).
+
+```{julia}
+#| code-fold: false
+#| output: true
+R₁ = Semidefinite(2)
+R₂ = Semidefinite(2)
+R₀ = A₁*R₁ + R₁*A₁' + A₂*R₂ + R₂*A₂'
+constraints = [R₀ ⪰ 0, tr(R₀) + tr(R₁) + tr(R₂) == 1]   # normalization excludes R₀ = R₁ = R₂ = 0
+dual_problem = satisfy(constraints)
+solve!(dual_problem, SCS.Optimizer, silent=true)
+dual_problem.status
+```
+:::
+
+The conclusion about the imposibility to find a single quadratic Lyapunov function common for both subsystems is also supported by plotting the invariant sets for the two subsystems. First, we need to compute respective Lyapunov functions for the two subsystems.
+
+```{julia}
+#| code-fold: false
+X₁ = Semidefinite(2)
+constraint₁ = A₁'*X₁ + X₁*A₁ ⪯ -I(2)
+problem₁ = satisfy(constraint₁)
+solve!(problem₁,SCS.Optimizer,silent=true)
+X₁.value
+```
+
+```{julia}
+#| code-fold: false
+X₂ = Semidefinite(2)
+constraint₂ = A₂'*X₂ + X₂*A₂ ⪯ -I(2)
+problem₂ = satisfy(constraint₂)
+solve!(problem₂,SCS.Optimizer,silent=true)
+X₂.value
+```
+
+Recall now the important property of a Lyapunov function that its sublevel set $\{\bm x \mid V(\bm x) \leq \alpha\}$ is *forward (also positive) invariant*. We plot invariant sets corresponding to some particular values of $\alpha$ for both subsystems superposed on the state portrait in @fig-no-cqlf-with-lyapunov-invariant-sets.
+
+```{julia}
+#| label: fig-no-cqlf-with-lyapunov-invariant-sets
+#| fig-cap: "Invariant ellipses for the two subsystems superposed on the state portrait"
+x1s = LinRange(-2, 2, 100)
+x2s = LinRange(-2, 2, 100)
+V₁(x) = x'*X₁.value*x
+V₂(x) = x'*X₂.value*x
+V1s = [V₁([x₁,x₂]) for x₁ in x1s, x₂ in x2s]
+V2s = [V₂([x₁,x₂]) for x₁ in x1s, x₂ in x2s]
+contour!(x1s, x2s, V1s, levels=[300.0], linewidth=3, color=:blue)
+contour!(x1s, x2s, V2s, levels=[300.0], linewidth=3, color=:green)
+fig
+```
+
+We can see in @fig-no-cqlf-with-lyapunov-invariant-sets that none of the two ellipses works as an invariant set for the switched system – a state trajectory entering the set leaves it afterwards. No way to to come up with a single ellipse (hence a single quadratic Lyapunov function) that would work here.
+:::
+
+## Quadratic LF is just a multivariate quadratic polynomial 
 
 So far we considered quadratic Lyapunov functions – and it may be useful to display their prescription explicitly in the scalar form
 $$
 \begin{aligned}
 V(\bm x) &= \bm x^\top \bm P \bm x\\ 
 &= \begin{bmatrix}x_1 & x_2\end{bmatrix} \begin{bmatrix} p_{11} & p_{12}\\ p_{12} & p_{22}\end{bmatrix} \begin{bmatrix}x_1\\ x_2\end{bmatrix}\\
-&= p_{11}x_1^2 + 2p_{12}x_1x_2 + p_{22}x_2
+&= p_{11}x_1^2 + 2p_{12}x_1x_2 + p_{22}x_2^2
 \end{aligned}
 $$
 to show that, indeed, a quadratic Lyapunov function is a (multivariate) quadratic polynomial. 
@@ -235,16 +353,16 @@ fig
 ```
 :::
 
-## Searching for a SOS polynomial Lyapunov function
+## Searching for an SOS polynomial Lyapunov function
 
-We can now formulate the search for a nonnegative polynomial function $V(\bm x)$ as a search within the set of SOS polynomials of a prescribed degree $d$. 
+We can now formulate the search for a nonnegative polynomial function $V(\bm x)$ as a search within the set of SOS polynomials of a prescribed (even) degree $d$. 
 
-However, for a Lyapunov function, we need positiveness (actually positive definiteness), not just nonnegativeness.Therefore, instead of $V(\bm x) \; \text{is SOS}$, we are going to impose the condition
+However, for a Lyapunov function, we need positiveness (actually positive definiteness), not just nonnegativeness. Therefore, instead of $V(\bm x) \; \text{is SOS}$, we are going to impose the condition
 $$
 \boxed{
 V(\bm x) - \phi(\bm x) \; \text{is SOS},}
 $$
-where $\phi(\bm x) = \gamma \sum_{i=1}^n\sum_{j=1}^{d} x_i^{2j}$ for some (typically very small) $\gamma > 0$. This is pretty much the same trick that we used in the LMI formulation when we needed enforce strict inequalities.
+where $\phi(\bm x) = \epsilon \sum_{i=1}^n x_i^{d}$ for some (typically very small) $\epsilon > 0$. This is pretty much the same trick that we used in the LMI formulation when we needed enforce strict inequalities.
 
 What remains to complete the conditions for Lyapunov stability, is to express the requirement that the time derivative of $V(\bm x)$ is nonpositive. This can also be done by requiring that *minus* the time derivative of the polynomial Lyapunov function, which is a polynomial too, is SOS too.
 
@@ -286,3 +404,66 @@ V(\bm x) - \phi(\bm x) \; &\text{is SOS},\\
 \end{aligned}
 }
 $$
+
+
+:::{#exm-sos-no-cqlf}
+We now search for an SOS polynomial common Lyapunov function for a system with arbitrary switching, for which no common quadratic Lyapunov function could be found. We use [SumOfSquares.jl](https://jump.dev/SumOfSquares.jl) package to formulate the problem within the JuMP framework (this still requires choosing a suitable solver).
+```{julia}
+#| code-fold: show
+A₁ = [-5 -4; -1 -2];
+A₂ = [-2 -4; 20 -2];
+
+using DynamicPolynomials
+using SemialgebraicSets
+using SumOfSquares
+using MosekTools 
+using CSDP        # Alternative solver, if Mosek solver is not available. 
+
+solver = optimizer_with_attributes(Mosek.Optimizer, MOI.Silent() => true)
+model = SOSModel(solver)
+@polyvar x[1:2]
+
+d = 8
+@variable(model, V, SumOfSquares.Poly(monomials(x,d)))
+
+using LinearAlgebra # Needed for `dot`
+dV1dt = dot(differentiate(V, x), A₁*x)
+dV2dt = dot(differentiate(V, x), A₂*x)
+
+ϵ = 1e-3
+φ = x[1]^d + x[2]^d
+
+@constraint(model, V >= ϵ*φ)
+@constraint(model, dV1dt <= -ϵ*φ)
+@constraint(model, dV2dt <= -ϵ*φ)
+
+JuMP.optimize!(model)
+
+JuMP.is_solved_and_feasible(model)
+```
+
+```{julia}
+#| code-fold: false
+L = value(V)
+```
+
+```{julia}
+#| code-fold: true
+#| fig-cap: "Contour plot of the SOS polynomial Lyapunov function"
+#| label: fig-sos-lyapunov
+x₁ = x₂ = range(-2.0, 2.0; length=100)
+X₁ = [i for i in x₁, j in x₂]
+X₂ = [j for i in x₁, j in x₂]
+
+Z1 = [L([X₁[i,j], X₂[i,j]]) for i in 1:length(x₁), j in 1:length(x₂)]
+
+levels = logrange(1e-3,1e3,10)
+
+using CairoMakie
+fig = Figure(size = (600, 600),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "x₁", ylabel = "x₂")
+contour!(ax, x₁, x₂, Z1; levels=levels, linewidth=2)
+fig
+```
+
+:::

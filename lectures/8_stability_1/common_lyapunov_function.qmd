@@ -210,7 +210,7 @@ problem = satisfy([constraint1, constraint2])
 Having defined the problem, we can call a solver to find and print a solution (and we supress printing of the solver output here).
 ```{julia}
 #| code-fold: false
-#| output: false
+#| output: true
 solve!(problem, SCS.Optimizer; silent = true)
 evaluate(P)
 ```
