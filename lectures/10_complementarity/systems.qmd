@@ -28,7 +28,9 @@ $${#eq-linear-complementarity-system}
 ::: {#exm-electrical-circuit-as-LCS}
 ## Electrical circuit with a diode as an LCS
 
-![Electrical circuit to be modelled as an LCS](figures/electrical_circuit_RLCD.png){width=40%}
+Consider the electrical circuit in @fig-electrical-circuit, which consists of a resistor, an inductor, a capacitor and a diode. The diode is idealized and its volt-ampere characteristics are shown in @fig-va-characteristics-diode.
+
+![Electrical circuit to be modelled as an LCS](figures/electrical_circuit_RLCD.png){width=40% #fig-electrical-circuit}
 
 Note the upside-down orientation of the voltage and the current for the capacitor – we wanted the diode current identical to the capacitor current.
 
@@ -56,15 +58,15 @@ $$
 		
 The idealized volt-ampere characteristics of the diode is
 
-![Ideal volt-ampere characteristic of a diode](figures/va_characteristics_diode.png){width=40%} 
+![Ideal volt-ampere characteristic of a diode](figures/va_characteristics_diode.png){width=40% #fig-va-characteristics-diode} 
 
 Flipping the axes to get the current as the horizontal axis, we get
 
-![Flipped volt-ampere characteristic of a diode](figures/av_characteristics_diode.png){width=40%}
+![Flipped volt-ampere characteristic of a diode](figures/av_characteristics_diode.png){width=40% #fig-av-characteristics-diode-flipped1}
 
 Finally, after introducing an auxiliary variable (the reverse voltage of the diode) $\bar u_D = -u_D$ , we get the desired dependence  
 
-![Yet another reformatted VA characteristic of a diode](figures/av_characteristics_diode_reverted_voltage.png){width=40%}
+![Yet another reformatted VA characteristic of a diode](figures/av_characteristics_diode_reverted_voltage.png){width=40% #fig-av-characteristics-diode-flipped2}
 
 which can be modelled as a complementarity constraint  
 $$
@@ -202,9 +204,9 @@ Note that we highlighted in blue three submatrices that will come in handy in th
 
 ## Complementarity system as a feedback interconnection
 
-A complementarity system @eq-linear-complementarity-system can be seen as a feedback interconnection of a linear system and a complementarity constraint.
+A complementarity system (-@eq-linear-complementarity-system) can be seen as a feedback interconnection of a linear system and a complementarity constraint as in @fig-complementarity-system-as-feedback.
 
-![Complementarity system as a feedback interconnection](figures/complementarity_in_feedback.png){width=30%}
+![Complementarity system as a feedback interconnection](figures/complementarity_in_feedback.png){width=30% #fig-complementarity-system-as-feedback}
 
 ## Complementarity systems vs PWA and max-plus linear systems
 
@@ -232,9 +234,9 @@ from which
 $$
 y^- = u - y
 $$
-and therefore the original feedback interconnection can be rewritten as
+and therefore the original feedback interconnection can be rewritten as in @fig-max-as-complementarity-in-feedback.
 
-![Feedback interconnection equivalent to the one with max(y,0)](figures/max_as_complementarity_in_feedback.png){width=30%}
+![Feedback interconnection equivalent to the one with max(y,0)](figures/max_as_complementarity_in_feedback.png){width=30% #fig-max-as-complementarity-in-feedback}
 
 ## More complicated PWA functions in feedback
 

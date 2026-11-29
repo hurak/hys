@@ -34,7 +34,7 @@ f₂(x) = -2*sign(x[1]) - sign(x[2])
 f(x) = [f₁(x), f₂(x)]
 
 using CairoMakie
-fig = Figure(size = (800, 800),fontsize=20)
+fig = Figure(size = (600, 600),fontsize=20)
 ax = Axis(fig[1, 1], xlabel = "x₁", ylabel = "x₂")
 streamplot!(ax,(x₁,x₂)->Point2f(f([x₁,x₂])), -2.0..2.0, -2.0..2.0, colormap = :magma)
 fig
@@ -56,15 +56,22 @@ tspan = (0.0,tfinal)
 prob = ODEProblem(f!,x0,tspan)
 sol = solve(prob)
 
-using Plots
-Plots.plot(sol,xlabel="t",ylabel="x",label=false,lw=3)
+using CairoMakie
+fig = Figure(size = (600, 400),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "t", ylabel = "x₁")
+lines!(ax, sol.t, sol[1,:], color=:blue, linewidth=2)
+fig
 ```
 
 We can also plot the trajectory in the state space, as in @fig-state-trajectory-in-state-space.
 ```{julia}
 #| label: fig-state-trajectory-in-state-space
 #| fig-cap: Trajectory of the discontinuous system in the state space
-Plots.plot(sol[1,:],sol[2,:],xlabel="x₁",ylabel="x₂",label=false,aspect_ratio=:equal,lw=3,xlims=(-1.2,0.5))
+using CairoMakie
+fig = Figure(size = (600, 600),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "x₁", ylabel = "x₂")
+lines!(ax, sol[1,:], sol[2,:], color=:blue, label="x₁", linewidth=2)
+fig
 ```
 
 Note that for the default setting of absolute and relative tolerances, the adaptive-step ODE solver actually needed a huge number of steps:
@@ -128,7 +135,13 @@ end
 
 X = [getindex.(x, i) for i in 1:length(x[1])]
 
-Plots.plot(t,X,lw=3,label=false,xlabel="t",ylabel="x")
+using CairoMakie
+fig = Figure(size = (600, 400),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "t", ylabel = "x₁")
+lines!(ax, t, X[1], color=:blue, linewidth=2)
+fig
+
+#Plots.plot(t,X,lw=3,label=false,xlabel="t",ylabel="x")
 ```
 
 Then number of steps is
@@ -307,7 +320,7 @@ H2l = HalfSpace(-[-0.4, 0.2], h)
 Ha = H1u ∩ H2u ∩ H1l ∩ H2l
 
 using Plots
-Plots.plot(Ha, aspect_ratio=:equal,xlabel="x₁",ylabel="x₂",label=false,xlims=(-1.5,1.5),ylims=(-1.5,1.5))
+Plots.plot(Ha, aspect_ratio=:equal,xlabel="x₁",ylabel="x₂",label=false,xlims=(-1.5,1.5),ylims=(-1.5,1.5),size=(400, 400))
 ```
 
 Indeed, if the current state is in this rotated square, then the next state will be zero. No more infite spiralling around the origin! No more chattering! Perfect zero.
@@ -382,7 +395,7 @@ Hb = H1 ∩ H2
 
 using Plots
 Plots.plot(Ha, aspect_ratio=:equal,xlabel="x₁",ylabel="x₂",label=false,xlims=(-1.5,1.5),ylims=(-1.5,1.5))
-Plots.plot!(Hb)
+Plots.plot!(Hb,size=(400, 400))
 ```
 
 #### All nine regions
@@ -421,7 +434,7 @@ Plots.plot(Ha, aspect_ratio=:equal,xlabel="x₁",ylabel="x₂",label=false,xlims
 Plots.plot!(Hb)
 Plots.plot!(Hc)
 Plots.plot!(Hd)
-Plots.plot!(He)
+Plots.plot!(He,size=(400, 400))
 ```
 
 #### Solutions using a MCP solver 
@@ -467,7 +480,7 @@ Plots.plot!(Hc)
 Plots.plot!(Hd)
 Plots.plot!(He)
 Plots.plot!(X[1],X[2],xlabel="x₁",ylabel="x₂",label="Time-stepping",aspect_ratio=:equal,lw=3,markershape=:circle)
-Plots.plot!(sol[1,:],sol[2,:],label=false,lw=3)
+Plots.plot!(sol[1,:],sol[2,:],label=false,lw=3,size=(400, 400))
 ```
 
 It is worth emphasizing that once the solution trajectory hits the blue square, it is just one step from the origin. And once the solution trajectory reaches the origin, it stays there forever, no more spiralling, no more chattering.
@@ -475,7 +488,7 @@ It is worth emphasizing that once the solution trajectory hits the blue square, 
 Apparently, the chosen step length was too large. If we reduce it, the resulting trajectory resembles the one obtained by a default ODE solver, as shown in @fig-mcp-solution-with-smaller-step-size. 
 ```{julia}
 #| label: fig-mcp-solution-with-smaller-step-size
-#| fig-cap: Solution trajectory for a discontinuous system obtained by the MCP solver with a smaller step size
+#| fig-cap: Solution trajectories for a discontinuous system obtained by 1) a default ODE solver with adaptive time-stepping (the steps are so dense that we do not show them individually), and 2) our solver based on MCP with a fixed (and not that small) time step
 
 M = [-1 2; -2 -1]
 h = 1e-2
@@ -501,8 +514,15 @@ end
 t = range(0.0, step=h, stop=tfinal)
 X = [getindex.(x, i) for i in 1:length(x[1])]
 
-Plots.plot(X[1],X[2],xlabel="x₁",ylabel="x₂",label="Time-stepping",aspect_ratio=:equal,lw=3,markershape=:circle)
-Plots.plot!(sol[1,:],sol[2,:],lw=3,label="Default ODE solver with adaptive step")
+using CairoMakie
+fig = Figure(size = (600, 600),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "x₁", ylabel = "x₂")
+lines!(ax, X[1], X[2], color=:red, linewidth=2, label="Default")
+scatterlines!(ax, sol[1,:], sol[2,:], color=:blue, linewidth=2, markersize=5, marker=:circle, label="Complementarity-based")
+fig
+
+#Plots.plot(X[1],X[2],xlabel="x₁",ylabel="x₂",label="Time-stepping",aspect_ratio=:equal,lw=3,markershape=:circle)
+#Plots.plot!(sol[1,:],sol[2,:],lw=3,label="Default ODE solver with adaptive step")
 ```
 
 And yet the total number of steps is still much smaller:
@@ -602,8 +622,12 @@ end
 t = range(0.0, step=h, stop=tfinal)
 X = [getindex.(x, i) for i in 1:length(x[1])]
 
-Plots.plot(t,X[1],label="x₁",lw=3,xlabel="t",ylabel="Positions",markershape=:circle,markersize=2)
-Plots.plot!(t,X[2],label="x₂",lw=3,markershape=:circle,markersize=2)
+using CairoMakie
+fig = Figure(size = (600, 400),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "t", ylabel = "Positions")
+scatterlines!(ax, t, X[1], color=:blue, linewidth=2, markersize=5, marker=:circle, label="x₁")
+scatterlines!(ax, t, X[2], color=:red, linewidth=2, markersize=5, marker=:circle, label="x₂")
+fig
 ```
 
 Note, once again, the amazingly small number of steps
@@ -689,7 +713,6 @@ In the simulation below, we set the applied force to zero, $F_{\mathrm{a},k} = 0
 #| label: fig-time-stepping-for-coulomb-friction
 using JuMP
 using PATHSolver
-using Plots
 
 m = 100.0
 g = 9.81
@@ -721,8 +744,13 @@ for i = 1:N
 end
 
 t = range(0.0, step=h, stop=tfinal)
-Plots.plot(t, v, label="v", lw=3, markershape=:circle, markersize=2)
-Plots.plot!(t, x, label="x", lw=3, markershape=:circle, markersize=2, xlabel="t")
+
+using CairoMakie
+fig = Figure(size = (600, 400),fontsize=20)
+ax = Axis(fig[1, 1], xlabel = "t", ylabel = "State")
+scatterlines!(ax, t, x, color=:blue, linewidth=2, markersize=5, marker=:circle, label="x")
+scatterlines!(ax, t, v, color=:red, linewidth=2, markersize=5, marker=:circle, label="v")
+fig
 ```
 
 Modification of this example to model the situation of an object sliding down on and inclided plane is left as an exercise to the reader. Hint: the normal force that parametrizes the friction force will depend on the angle too, and the applied force $F_\mathrm{a}$ that we did not use here can be used to model the component of the gravity force that is parallel to the inclined plane. Obviously, the angle of the inclination and the friction coefficient must be such that the object that starts at some nonzero initial velocity eventually comes to a complete stop. Writing down such condition is a part of the exercise.

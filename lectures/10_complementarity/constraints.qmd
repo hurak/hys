@@ -99,8 +99,8 @@ where $l$ and $u$ are vectors of lower and upper bounds, respectively, and $f(x)
 which reads that 
 
 - if $x$ is strictly within the interval, that is, $l < x < u$ , then $f(x)=0$,
-- if $x= l$ , then $f(x)\geq 0$,
-- if $x= u$ , then $f(x)\leq 0$,
+- if $f(x) > 0$, then $x= l$,
+- if $f(x) < 0$, then $x= u$,
 
 with elementwise interpretation in the vector case.
 
@@ -199,6 +199,31 @@ $$
 
 But there may also be $\mathbf F(\bm x)$ that is not the gradient of any function $f(\bm x)$. In this regards, VI is a broader class of problems than convex optimization.
 
+:::{#exm-variational-inequality-not-gradient}
+Consider the vector function
+$$
+  F(x) = \begin{bmatrix}22x_1-2x_2+6x_3-4 \\ 2x_1 + 2x_2\\ 6x_1 + 2x_3\end{bmatrix}
+$$
+defined on the set
+$$
+  \mathcal{K} = \{ \bm x \in \mathbb R^3 \mid x_1 - x_2 \geq 1, -3x_1-x_3 \geq -4, 2x_1+2x_2+x_3=0, -6\leq x_i \leq 6\}
+$$
+
+The function $F(x)$ is not a gradient of any function as we can see from the Jacobian of $F(x)$, which is not symmetric:
+```{julia}
+#| code-fold: false
+using Symbolics
+@variables x₁ x₂ x₃
+  
+F = [22x₁ - 2x₂ + 6x₃ - 4;
+    2x₁ + 2x₂;
+    6x₁ + 2x₃]
+  
+J = Symbolics.jacobian(F, [x₁, x₂, x₃])
+```
+:::
+
+
 The reason why we include this problem class here is that if $\mathcal K$ is a nonnegative orthant $\mathbb R_{++}^n$, that is, $x_i \geq 0, \; i=1, \ldots, n$ , then the VI specializes to finding $\bm x\geq \mathbf 0$ such that
 $$
 \langle \mathbf F(\bm x), \bm y-\bm x \rangle \geq 0 \quad \forall \bm y\geq \mathbf 0, 
@@ -210,5 +235,5 @@ For $\bm y=\bm 0$, we get $\langle \mathbf F(\bm x), -\bm x \rangle \geq 0$, whi
 :::
 
 
-Similarly, if $\mathcal K$ is a "box" in $\mathbb R^n$, that is, $-\infty\leq l_i \leq x_i \leq u_i\leq \infty, \; i=1, \ldots, n$, then VI is equivalent to the MCP. #TODO: sketch the explanation, if not a full proof.
+Similarly, if $\mathcal K$ is a "box" in $\mathbb R^n$, that is, $-\infty\leq l_i \leq x_i \leq u_i\leq \infty, \; i=1, \ldots, n$, then VI is equivalent to the MCP. <!-- #TODO: sketch the explanation, if not a full proof. -->
 	
