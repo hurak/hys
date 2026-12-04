@@ -135,6 +135,42 @@ $$
 $$
 which, combined with the assumption that $\mathbf Q$ is positive definite, proves that the matrix $\mathbf M$ is positive definite.
 
+Here comes a simple computational example demonstrating the equivalence.
+```{julia}
+#| code-fold: show
+Q = [10.0 1.0; 1.0 10.0]
+c = [3.0, 4.0]
+A = [10.0 2.0; 3.0 4.0]
+b = [5.0, 6.0]
+
+using JuMP
+using OSQP
+model_qp = Model(OSQP.Optimizer)
+@variable(model_qp, x[1:2] >= 0)
+@objective(model_qp, Min, 0.5*x'*Q*x + c'*x)
+@constraint(model_qp, A*x >= b)
+optimize!(model_qp)
+
+value(x)
+```
+
+```{julia}
+#| code-fold: show
+M = [Q -A'; A zeros(2,2)]
+q = [c; -b]
+
+using JuMP
+using PATHSolver
+
+model_lcp = Model(PATHSolver.Optimizer)
+@variable(model_lcp, z[1:4] >= 0)
+@constraint(model_lcp, M*z + q ⟂ z)
+
+optimize!(model_lcp)
+
+value(z)
+```
+
 ## Nonlinear complementarity problem (NLCP)
 
 Recall that when deriving @eq-lcp, we denoted the right-hand side by $\mathbf f(\bm x)$. The motivation for this was to help define a general nonlinear complementarity problem (NLCP): given a vector function $\mathbf f: \mathbb R^n\rightarrow \mathbb R^n$, find a vector $\bm x\in\mathbb R^n$ satisfying
@@ -267,7 +303,7 @@ The function $F(x)$ is not a gradient of any function as we can see from the Jac
 ```{julia}
 #| code-fold: false
 using Symbolics
-@variables x₁ x₂ x₃
+Symbolics.@variables x₁ x₂ x₃
   
 F = [22x₁ - 2x₂ + 6x₃ - 4;
     2x₁ + 2x₂;
