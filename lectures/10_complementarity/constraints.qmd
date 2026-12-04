@@ -58,16 +58,42 @@ $${#eq-lcp}
 
 ## Existence of a unique solution 
 
-A unique solution exists for every vector $\mathbf q$ if and only if the matrix $\mathbf M$ is a P-matrix (something like positive definite, but not exactly, look it up yourself).
+A unique solution exists for every vector $\mathbf q$ if and only if the matrix $\mathbf M$ is a P-matrix (something like positive definite, but not exactly, look it up yourself). Every positive definite matrix is a P-matrix, but a P-matrix need not be positive definite.
 
 ## LCP related to LP and QP
 
 Note that the KKT conditions for LP and QP come in the form of LCP.
 
 Consider the QP problem with inequality constraints
-$$\text{minimize} \quad \frac{1}{2}\bm x^\top \mathbf Q \bm x + \mathbf c^\top \bm x$$ $$\text{subject to} \quad \mathbf A\bm x \geq \mathbf b,\quad \bm x\geq \mathbf 0,$$	
+$$\text{minimize} \quad \frac{1}{2}\bm x^\top \mathbf Q \bm x + \mathbf c^\top \bm x
+$$ 
+$$\text{subject to} \quad \mathbf A\bm x \geq \mathbf b,\quad \bm x\geq \mathbf 0,$$	
+where $\mathbf Q = \mathbf Q^\top$ is positive definite.
 
-The KKT conditions can be written (and compare these to the conditions for the equality-constrained QP)
+When deriving the first-order necessary conditions of optimality, we introduce Lagrange multipliers $\bm \lambda$ and $\bm \mu$ and form the Lagrangian function
+$$
+\mathcal{L}(\bm x, \bm \lambda, \bm \mu) = \frac{1}{2}\bm x^\top \mathbf Q \bm x + \mathbf c^\top \bm x + \bm \lambda^\top (\mathbf b - \mathbf A\bm x) + \bm \mu^\top (- \bm x). 
+$$
+
+Computing its gradient setting it to zero, we get the first condition –the stationarity condition
+$$
+\mathbf Q\bm x - \mathbf A^\top \bm \lambda + \mathbf c - \bm \mu = \mathbf 0. 
+$$
+ 
+Then we also need the original inequality constraint – the primal feasibility conditions, and the nonnegativity of the Lagrange multipliers – the dual feasibility conditions
+$$
+\begin{aligned}
+\mathbf A\bm x - \mathbf b &\geq \mathbf 0, \quad \bm x \geq \mathbf 0,\\
+\quad \bm \lambda &\geq \mathbf 0, \quad \bm \mu \geq \mathbf 0.
+\end{aligned}
+$$
+
+To complete the system of necessary conditions of optimality, we need the complementarity conditions
+$$
+\bm \lambda^\top (\mathbf A\bm x - \mathbf b) = 0, \quad \bm \mu^\top \bm x = 0.
+$$
+
+We can express $\bm \mu$ from the stationarity condition, and substitute to the complementarity conditions. Then we can write the KKT conditions in the form of a linear complementarity constraints. 
 $$
 \begin{aligned}
 \mathbf 0\leq \bm x &\perp \mathbf Q\bm x - \mathbf A^\top \bm \lambda + \mathbf c \geq \mathbf 0\\
@@ -75,11 +101,39 @@ $$
 \end{aligned}
 $$	
 
-These can be reformatted as
+These can be reformatted as 
 $$
 \mathbf 0\leq \underbrace{\begin{bmatrix}\bm x\\ \bm \lambda\end{bmatrix}}_{\bm z} 
 \perp
-\underbrace{\begin{bmatrix} \mathbf Q & -\mathbf A^\top \\ \mathbf A & \mathbf 0\end{bmatrix}\begin{bmatrix}\bm x\\ \bm \lambda\end{bmatrix} + \begin{bmatrix} \mathbf c \\ -\mathbf b \end{bmatrix}}_{\mathbf M\bm z+\mathbf q}\geq 0.$$ 
+\underbrace{\begin{bmatrix} \mathbf Q & -\mathbf A^\top \\ \mathbf A & \mathbf 0\end{bmatrix}\begin{bmatrix}\bm x\\ \bm \lambda\end{bmatrix} + \begin{bmatrix} \mathbf c \\ -\mathbf b \end{bmatrix}}_{\mathbf M\bm z+\mathbf q}\geq 0,
+$$
+which is exactly the form of LCP in @eq-lcp.
+
+The matrix $\mathbf M$ is positive definite, which implies that it is also a P-matrix. Note that, indeed, the matrix $\mathbf M$ is positive definite even though it is not symmetric. We can show it by writing it as a sum of a symmatric matrix and a skew-symmetric matrix
+$$
+\begin{bmatrix} 
+\mathbf Q & -\mathbf A^\top \\ \mathbf A & \mathbf 0
+\end{bmatrix} 
+= 
+\begin{bmatrix} \mathbf Q & \mathbf 0 \\ \mathbf 0 & \mathbf 0
+\end{bmatrix} 
++ 
+\begin{bmatrix} \mathbf 0 & -\mathbf A^\top \\ \mathbf A & \mathbf 0
+\end{bmatrix},
+$$
+and because for any nonzero vector $\bm z$ we have
+$$
+\bm z^\top \begin{bmatrix} \mathbf 0 & -\mathbf A^\top \\ \mathbf A & \mathbf 0
+\end{bmatrix} \bm z = 0,
+$$
+we can conclude that
+$$
+\bm z^\top \begin{bmatrix} 
+\mathbf Q & -\mathbf A^\top \\ \mathbf A & \mathbf 0
+\end{bmatrix} \bm z = \bm z^\top \begin{bmatrix} \mathbf Q & \mathbf 0 \\ \mathbf 0 & \mathbf 0
+\end{bmatrix} \bm z > 0,
+$$
+which, combined with the assumption that $\mathbf Q$ is positive definite, proves that the matrix $\mathbf M$ is positive definite.
 
 ## Nonlinear complementarity problem (NLCP)
 
