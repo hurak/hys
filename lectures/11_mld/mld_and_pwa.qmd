@@ -201,7 +201,7 @@ using Plots
 plot(H, aspect_ratio=:auto,xlabel="δ",ylabel="z",label=false)
 
 S1 = Singleton([value(δ), value(z)])
-plot!(S1)
+plot!(S1, size=(400,300))
 ```
 :::
 
@@ -495,7 +495,7 @@ using Plots
 p1 = plot(0:N, xopt, xlims=(-0.1, 10.1), label="x(k)", xlabel="k", ylabel="x(k)", markershape=:circle, markersize=1, linetype=:steppost)
 p2 = plot(0:N-1, uopt, xlims=(-0.1, 10.1), label="u(k)", xlabel="k", ylabel="u(k)", markershape=:circle, markersize=1, linetype=:steppost)    
 p3 = plot(0:N-1, δopt, xlims=(-0.1, 10.1), label="δ(k)", xlabel="k", ylabel="δ(k)", markershape=:circle, markersize=1, linetype=:steppost)
-plot(p1, p2, p3, layout=(3,1))
+plot(p1, p2, p3, layout=(3,1), size=(400,600))
 ```
 :::
 
@@ -638,7 +638,7 @@ plot!(t, Topt₂[1:end-1], label="T₂(k)", xlabel="k", ylabel="T₂(k)", marker
 p2 = plot(t, Toptₐ, label="Tₐ(k)", xlabel="k", ylabel="Ta(k)", markershape=:circle, markersize=1)
 p3 = plot(t, Q̇hopt, label="Q̇h(k)", xlabel="k", ylabel="Q̇h(k)", markershape=:circle, markersize=1, linetype=:steppost)
 plot!(t, Q̇copt, label="Q̇c(k)", xlabel="k", ylabel="Q̇c(k)", markershape=:circle, markersize=1, linetype=:steppost)
-plot(p1, p2, p3, layout=(3,1))
+plot(p1, p2, p3, layout=(3,1), size=(400,600))
 ```
 :::
 
