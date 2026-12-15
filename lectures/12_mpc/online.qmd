@@ -97,9 +97,8 @@ u_min, u_max = -1.0, 1.0    # Unfortunately, these are not used in the formulati
 using JuMP
 using HiGHS
 #using Gurobi
-import ParametricOptInterface as POI
 
-rhocp = Model(() -> POI.Optimizer(HiGHS.Optimizer()))    # Defining the receding-horizon (RH) optimal control problem (OCP).
+rhocp = Model(HiGHS.Optimizer)    # Defining the receding-horizon (RH) optimal control problem (OCP).
 set_silent(rhocp)
 
 N = 10                                              # Prediction horizon for the MPC controller.
@@ -109,8 +108,8 @@ N = 10                                              # Prediction horizon for the
 @variable(rhocp, -10.0 <= x[i=1:N+1] <= 10.0)       # [x(k), x(k+1), ..., x(k+N-1), x(k+N)] 
 @variable(rhocp, -1.0 <= u[i=1:N] <= 1.0)           # [u(k), u(k+1), ..., u(k+N-1)]
 @variable(rhocp, t)                                 # Aux variable for formulating the abs value in the objective.
-@variable(rhocp, x_cur in MOI.Parameter(0))         # Current state x(k)        
-@variable(rhocp, x_ref[1:N+1] in MOI.Parameter(0))  # [x_ref(k), x_ref(k+1), ..., x_ref(k+N)]
+@variable(rhocp, x_cur in Parameter(0))             # Current state x(k)        
+@variable(rhocp, x_ref[1:N+1] in Parameter(0))      # [x_ref(k), x_ref(k+1), ..., x_ref(k+N)]
 @constraint(rhocp, x[1] == x_cur)                   # State at the beginning of the prediction horizon.
 for i in 1:N                                        # i corresponds to time step k+i-1
     @constraint(rhocp, δ[i] --> {x[i] >= 0})
@@ -147,7 +146,42 @@ for k in 1:(N_full-N)                                           # Receding-horiz
 end
 ```
 
-``` {julia}
+```{julia}
+#| code-fold: true
+#| fig-cap: "Tracking a sinusoidal reference by a first-order switched linear system controlled using an online MLD MPC"
+#| label: fig-mld-online-mpc-switched-lti-1
+
+using CairoMakie
+fig = Figure(size = (600, 800),fontsize=20)
+
+tx = 0:h:(N_full-N)*h                   # Time instants for the state trajectory.
+tu = 0:h:(N_full-N-1)*h                 # Time instants for the control and the binary variable.
+tr = 0:h:N_full*h                       # Time instants for the reference.
+tlims = (-0.1, N_full*h*1.01)
+c1, c2 = Makie.wong_colors()[1:2]
+
+ax1 = Axis(fig[1, 1], ylabel = "x(k)")
+stairs!(ax1, tx, xopt_full, step = :post, color = c1, label = "x(k)")
+lines!(ax1, tr, x_ref_full, color = c2, label = rich("x", subscript("ref"), "(k)"))
+axislegend(ax1, position = :rb)
+
+ax2 = Axis(fig[2, 1], ylabel = "u(k)")
+stairs!(ax2, tu, uopt_full, step = :post, color = c1)
+
+ax3 = Axis(fig[3, 1], xlabel = "t", ylabel = "δ(k)")
+stairs!(ax3, tu, δopt_full, step = :post, color = c1)
+
+for ax in (ax1, ax2, ax3)
+    xlims!(ax, tlims...)
+end
+linkxaxes!(ax1, ax2, ax3)
+hidexdecorations!(ax1, grid = false)
+hidexdecorations!(ax2, grid = false)
+
+fig
+```
+
+<!-- ``` {julia}
 #| code-fold: true
 #| fig-cap: "Tracking a sinusoidal reference by a first-order switched linear system controlled using an online MLD MPC"
 #| label: fig-mld-online-mpc-switched-lti-1
@@ -157,5 +191,5 @@ plot!(p1, 0:h:N_full*h, x_ref_full, label="x_ref(k)")
 p2 = plot(0:h:(N_full-N-1)*h, uopt_full, xlims=(-0.1, N_full*h*1.01), label="u(k)", xlabel="k", ylabel="u(k)", markershape=:circle, markersize=2, linetype=:steppost)    
 p3 = plot(0:h:(N_full-N-1)*h, δopt_full, xlims=(-0.1, N_full*h*1.01), label="δ(k)", xlabel="k", ylabel="δ(k)", markershape=:circle, markersize=2, linetype=:steppost)
 plot(p1, p2, p3, layout=(3,1), size=(600,800))
-```
+``` -->
 :::
