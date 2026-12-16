@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!DOCTYPE ipe SYSTEM "ipe.dtd">
-<ipe version="70218" creator="Ipe 7.2.28">
-<info created="D:20231024152502" modified="D:20231024155409"/>
+<ipe version="70218" creator="Ipe 7.3.1">
+<info created="D:20231024152502" modified="D:20261213122500"/>
 <ipestyle name="ElectricalEngineering">
 <symbol name="arrow/arc(spx)">
 <path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
@@ -131,22 +131,6 @@ h
 h
 </path>
 </symbol>
-<symbol name="arrow/fnormal semi 1(spx)">
-<path stroke="sym-stroke" fill="white" pen="sym-pen">
-0 0 m
--1 0.333 l
--1 0 l
-h
-</path>
-</symbol>
-<symbol name="arrow/fnormal semi 2(spx)">
-<path stroke="sym-stroke" fill="white" pen="sym-pen">
-0 0 m
--1 0 l
--1 -0.333 l
-h
-</path>
-</symbol>
 <symbol name="arrow/pointed(spx)">
 <path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
 0 0 m
@@ -184,6 +168,34 @@ h
 h
 </path>
 </symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fnormal semi 1(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 0 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fnormal semi 2(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
 <symbol name="arrow/normal semi 1(spx)">
 <path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
 0 0 m
@@ -197,18 +209,6 @@ h
 0 0 m
 -1 0 l
 -1 -0.333 l
-h
-</path>
-</symbol>
-<symbol name="arrow/double(spx)">
-<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
-0 0 m
--1 0.333 l
--1 -0.333 l
-h
--1 0 m
--2 0.333 l
--2 -0.333 l
 h
 </path>
 </symbol>
@@ -3112,7 +3112,7 @@ h
 <text transformations="translations" pos="224 644" stroke="red" type="label" width="6.595" height="2.849" depth="0" halign="center" valign="baseline" style="math">-</text>
 <text matrix="1 0 0 1 0 -4" transformations="translations" pos="256 684" stroke="red" type="label" width="6.595" height="5.19" depth="0.06" halign="center" valign="baseline" style="math">+</text>
 <text transformations="translations" pos="256 672" stroke="red" type="label" width="12.25" height="5.443" depth="1.79" halign="center" valign="center" size="large" style="math">v_\mathrm{R}</text>
-<text matrix="1 0 0 1 -2 0" transformations="translations" pos="224 656" stroke="red" type="label" width="12.25" height="5.443" depth="1.79" valign="center" size="large" style="math">v_\mathrm{R}</text>
+<text matrix="1 0 0 1 -2 0" transformations="translations" pos="224 656" stroke="red" type="label" width="17.135" height="5.436" depth="3.31" valign="center" size="large" style="math">v_\mathrm{R_C}</text>
 <text matrix="1 0 0 1 -2 0" transformations="translations" pos="224 688" stroke="red" type="label" width="12.582" height="5.439" depth="1.96" valign="center" size="large" style="math">v_\mathrm{C}</text>
 <text transformations="translations" pos="120 696" stroke="red" type="label" width="11.631" height="5.443" depth="1.79" halign="center" valign="baseline" size="large" style="math">v_\mathrm{L}</text>
 <text matrix="1 0 0 1 0 -6" transformations="translations" pos="256 664" stroke="red" type="label" width="6.595" height="2.849" depth="0" halign="center" valign="baseline" style="math">-</text>
