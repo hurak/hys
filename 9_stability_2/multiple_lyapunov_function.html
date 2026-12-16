@@ -1292,7 +1292,7 @@ Figure&nbsp;4: State portrait with the piecewise quadratic Lyapunov function’s
 ### Higher-degree polynomial Lyapunov function
 In this example we demonstrate that it is possible to combine the results from this chapter with those of the previous one. Namely, instead of searching for several quadratic Lyapunov-like functions that are then stitched together to form a piecewise quadratic Lyapunov function, we can also try to find a single higher-degree SOS polynomial function that qualifies as a Lyapunov function for both subsystems only on their respective domains.
 
-```egdvlwk
+```alfbwlm
 #| code-fold: false
 A₁ = [-0.1 -1; 2 -0.1]
 A₂ = [-0.1 -2; 1 -0.1]
@@ -1339,12 +1339,12 @@ JuMP.optimize!(model)
 JuMP.is_solved_and_feasible(model)
 ```
 
-```egdvlwk
+```alfbwlm
 #| code-fold: false
 L_sos = value(V_sos)
 ```
 
-```egdvlwk
+```alfbwlm
 #| code-fold: true
 #| label: fig-higher-degree-polynomial-lf
 #| fig-cap: State portrait with the higher-degree SOS polynomial Lyapunov function's sublevel sets superposed

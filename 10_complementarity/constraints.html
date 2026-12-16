@@ -933,19 +933,119 @@ Figure&nbsp;1: The set of solutions satisfying a complementarity constraint
 </section>
 <section id="existence-of-a-unique-solution" class="level2">
 <h2 class="anchored" data-anchor-id="existence-of-a-unique-solution">Existence of a unique solution</h2>
-<p>A unique solution exists for every vector <span class="math inline">\mathbf q</span> if and only if the matrix <span class="math inline">\mathbf M</span> is a P-matrix (something like positive definite, but not exactly, look it up yourself).</p>
+<p>A unique solution exists for every vector <span class="math inline">\mathbf q</span> if and only if the matrix <span class="math inline">\mathbf M</span> is a P-matrix (something like positive definite, but not exactly, look it up yourself). Every positive definite matrix is a P-matrix, but a P-matrix need not be positive definite.</p>
 </section>
 <section id="lcp-related-to-lp-and-qp" class="level2">
 <h2 class="anchored" data-anchor-id="lcp-related-to-lp-and-qp">LCP related to LP and QP</h2>
 <p>Note that the KKT conditions for LP and QP come in the form of LCP.</p>
-<p>Consider the QP problem with inequality constraints <span class="math display">\text{minimize} \quad \frac{1}{2}\bm x^\top \mathbf Q \bm x + \mathbf c^\top \bm x</span> <span class="math display">\text{subject to} \quad \mathbf A\bm x \geq \mathbf b,\quad \bm x\geq \mathbf 0,</span></p>
-<p>The KKT conditions can be written (and compare these to the conditions for the equality-constrained QP) <span class="math display">\begin{aligned}
+<p>Consider the QP problem with inequality constraints <span class="math display">\text{minimize} \quad \frac{1}{2}\bm x^\top \mathbf Q \bm x + \mathbf c^\top \bm x</span> <span class="math display">\text{subject to} \quad \mathbf A\bm x \geq \mathbf b,\quad \bm x\geq \mathbf 0,</span><br>
+where <span class="math inline">\mathbf Q = \mathbf Q^\top</span> is positive definite.</p>
+<p>When deriving the first-order necessary conditions of optimality, we introduce Lagrange multipliers <span class="math inline">\bm \lambda</span> and <span class="math inline">\bm \mu</span> and form the Lagrangian function <span class="math display">\mathcal{L}(\bm x, \bm \lambda, \bm \mu) = \frac{1}{2}\bm x^\top \mathbf Q \bm x + \mathbf c^\top \bm x + \bm \lambda^\top (\mathbf b - \mathbf A\bm x) + \bm \mu^\top (- \bm x).</span></p>
+<p>Computing its gradient setting it to zero, we get the first condition –the stationarity condition <span class="math display">\mathbf Q\bm x - \mathbf A^\top \bm \lambda + \mathbf c - \bm \mu = \mathbf 0.</span></p>
+<p>Then we also need the original inequality constraint – the primal feasibility conditions, and the nonnegativity of the Lagrange multipliers – the dual feasibility conditions <span class="math display">\begin{aligned}
+\mathbf A\bm x - \mathbf b &amp;\geq \mathbf 0, \quad \bm x \geq \mathbf 0,\\
+\quad \bm \lambda &amp;\geq \mathbf 0, \quad \bm \mu \geq \mathbf 0.
+\end{aligned}</span></p>
+<p>To complete the system of necessary conditions of optimality, we need the complementarity conditions <span class="math display">\bm \lambda^\top (\mathbf A\bm x - \mathbf b) = 0, \quad \bm \mu^\top \bm x = 0.</span></p>
+<p>We can express <span class="math inline">\bm \mu</span> from the stationarity condition, and substitute to the complementarity conditions. Then we can write the KKT conditions in the form of a linear complementarity constraints. <span class="math display">\begin{aligned}
 \mathbf 0\leq \bm x &amp;\perp \mathbf Q\bm x - \mathbf A^\top \bm \lambda + \mathbf c \geq \mathbf 0\\
 \mathbf 0\leq \bm \lambda &amp;\perp \mathbf A\bm x -\mathbf b \geq \mathbf 0.
 \end{aligned}</span></p>
 <p>These can be reformatted as <span class="math display">\mathbf 0\leq \underbrace{\begin{bmatrix}\bm x\\ \bm \lambda\end{bmatrix}}_{\bm z}
 \perp
-\underbrace{\begin{bmatrix} \mathbf Q &amp; -\mathbf A^\top \\ \mathbf A &amp; \mathbf 0\end{bmatrix}\begin{bmatrix}\bm x\\ \bm \lambda\end{bmatrix} + \begin{bmatrix} \mathbf c \\ -\mathbf b \end{bmatrix}}_{\mathbf M\bm z+\mathbf q}\geq 0.</span></p>
+\underbrace{\begin{bmatrix} \mathbf Q &amp; -\mathbf A^\top \\ \mathbf A &amp; \mathbf 0\end{bmatrix}\begin{bmatrix}\bm x\\ \bm \lambda\end{bmatrix} + \begin{bmatrix} \mathbf c \\ -\mathbf b \end{bmatrix}}_{\mathbf M\bm z+\mathbf q}\geq 0,</span> which is exactly the form of LCP in <a href="#eq-lcp" class="quarto-xref">Eq.&nbsp;1</a>.</p>
+<p>The matrix <span class="math inline">\mathbf M</span> is positive definite, which implies that it is also a P-matrix. Note that, indeed, the matrix <span class="math inline">\mathbf M</span> is positive definite even though it is not symmetric. We can show it by writing it as a sum of a symmatric matrix and a skew-symmetric matrix <span class="math display">\begin{bmatrix}
+\mathbf Q &amp; -\mathbf A^\top \\ \mathbf A &amp; \mathbf 0
+\end{bmatrix}
+=
+\begin{bmatrix} \mathbf Q &amp; \mathbf 0 \\ \mathbf 0 &amp; \mathbf 0
+\end{bmatrix}
++
+\begin{bmatrix} \mathbf 0 &amp; -\mathbf A^\top \\ \mathbf A &amp; \mathbf 0
+\end{bmatrix},</span> and because for any nonzero vector <span class="math inline">\bm z</span> we have <span class="math display">\bm z^\top \begin{bmatrix} \mathbf 0 &amp; -\mathbf A^\top \\ \mathbf A &amp; \mathbf 0
+\end{bmatrix} \bm z = 0,</span> we can conclude that <span class="math display">\bm z^\top \begin{bmatrix}
+\mathbf Q &amp; -\mathbf A^\top \\ \mathbf A &amp; \mathbf 0
+\end{bmatrix} \bm z = \bm z^\top \begin{bmatrix} \mathbf Q &amp; \mathbf 0 \\ \mathbf 0 &amp; \mathbf 0
+\end{bmatrix} \bm z &gt; 0,</span> which, combined with the assumption that <span class="math inline">\mathbf Q</span> is positive definite, proves that the matrix <span class="math inline">\mathbf M</span> is positive definite.</p>
+<p>Here comes a simple computational example demonstrating the equivalence.</p>
+<div id="2" class="cell" data-execution_count="1">
+<details open="" class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Q <span class="op">=</span> [<span class="fl">10.0</span> <span class="fl">1.0</span>; <span class="fl">1.0</span> <span class="fl">10.0</span>]</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> [<span class="fl">3.0</span>, <span class="fl">4.0</span>]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [<span class="fl">10.0</span> <span class="fl">2.0</span>; <span class="fl">3.0</span> <span class="fl">4.0</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> [<span class="fl">5.0</span>, <span class="fl">6.0</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuMP</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">OSQP</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>model_qp <span class="op">=</span> <span class="fu">Model</span>(OSQP.Optimizer)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="pp">@variable</span>(model_qp, x[<span class="fl">1</span><span class="op">:</span><span class="fl">2</span>] <span class="op">&gt;=</span> <span class="fl">0</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="pp">@objective</span>(model_qp, Min, <span class="fl">0.5</span><span class="op">*</span>x<span class="op">'*</span>Q<span class="op">*</span>x <span class="op">+</span> c<span class="op">'*</span>x)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="pp">@constraint</span>(model_qp, A<span class="op">*</span>x <span class="op">&gt;=</span> b)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">optimize!</span>(model_qp)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">value</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>2-element Vector{Float64}:
+ 0.6902575056228867
+ 0.9822899175976808</code></pre>
+</div>
+</div>
+<div id="4" class="cell" data-execution_count="1">
+<details open="" class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> [Q <span class="op">-</span>A<span class="op">'</span>; A <span class="fu">zeros</span>(<span class="fl">2</span>,<span class="fl">2</span>)]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> [c; <span class="op">-</span>b]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuMP</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">PATHSolver</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>model_lcp <span class="op">=</span> <span class="fu">Model</span>(PATHSolver.Optimizer)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="pp">@variable</span>(model_lcp, z[<span class="fl">1</span><span class="op">:</span><span class="fl">4</span>] <span class="op">&gt;=</span> <span class="fl">0</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="pp">@constraint</span>(model_lcp, M<span class="op">*</span>z <span class="op">+</span> q <span class="op">⟂</span> z)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">optimize!</span>(model_lcp)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">value</span>(z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Path 5.1.99 (Mon Jul 24 14:47:28 2023)
+Written by Todd Munson, Steven Dirkse, Youngdae Kim, and Michael Ferris
+
+
+Crash Log
+major  func  diff  size  residual    step       prox   (label)
+    0     0             1.5620e+01             0.0e+00 ([4)
+    1     9     3     2 1.5597e+01  1.2e-02    1.6e-01 ([4)
+pn_search terminated: no progress.
+
+Major Iteration Log
+major minor  func  grad  residual    step  type prox    inorm  (label)
+    0     0    22     2 1.5597e+01           I 1.4e-01 1.2e+01 ([4)
+    1     4    23     3 1.9207e-01  1.0e+00 SM 5.6e-02 1.8e-01 ([4)
+    2     1    24     4 1.3899e-03  1.0e+00 SO 1.9e-02 1.2e-03 ([4)
+    3     1    25     5 6.5008e-08  1.0e+00 SO 1.4e-04 5.5e-08 ([4)
+
+Major Iterations. . . . 3
+Minor Iterations. . . . 6
+Restarts. . . . . . . . 0
+Crash Iterations. . . . 1
+Gradient Steps. . . . . 0
+Function Evaluations. . 25
+Gradient Evaluations. . 5
+Basis Time. . . . . . . 0.000184
+Total Time. . . . . . . 0.305899
+Residual. . . . . . . . 6.500794e-08</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>4-element Vector{Float64}:
+ 0.6902654804690398
+ 0.9823008757766825
+ 0.0
+ 3.628318566542152</code></pre>
+</div>
+</div>
 </section>
 <section id="nonlinear-complementarity-problem-nlcp" class="level2">
 <h2 class="anchored" data-anchor-id="nonlinear-complementarity-problem-nlcp">Nonlinear complementarity problem (NLCP)</h2>
@@ -1017,15 +1117,15 @@ or show that no such <span class="math inline">\bm x</span> exists.</p>
 <div id="exm-variational-inequality-not-gradient" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1</strong></span> Consider the vector function <span class="math display">F(x) = \begin{bmatrix}22x_1-2x_2+6x_3-4 \\ 2x_1 + 2x_2\\ 6x_1 + 2x_3\end{bmatrix}</span> defined on the set <span class="math display">\mathcal{K} = \{ \bm x \in \mathbb R^3 \mid x_1 - x_2 \geq 1, -3x_1-x_3 \geq -4, 2x_1+2x_2+x_3=0, -6\leq x_i \leq 6\}</span></p>
 <p>The function <span class="math inline">F(x)</span> is not a gradient of any function as we can see from the Jacobian of <span class="math inline">F(x)</span>, which is not symmetric:</p>
-<div id="2" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Symbolics</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">@variables</span> x₁ x₂ x₃</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> [<span class="fl">22</span>x₁ <span class="op">-</span> <span class="fl">2</span>x₂ <span class="op">+</span> <span class="fl">6</span>x₃ <span class="op">-</span> <span class="fl">4</span>;</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2</span>x₁ <span class="op">+</span> <span class="fl">2</span>x₂;</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">6</span>x₁ <span class="op">+</span> <span class="fl">2</span>x₃]</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> Symbolics.<span class="fu">jacobian</span>(F, [x₁, x₂, x₃])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Symbolics</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Symbolics.<span class="pp">@variables</span> x₁ x₂ x₃</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> [<span class="fl">22</span>x₁ <span class="op">-</span> <span class="fl">2</span>x₂ <span class="op">+</span> <span class="fl">6</span>x₃ <span class="op">-</span> <span class="fl">4</span>;</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2</span>x₁ <span class="op">+</span> <span class="fl">2</span>x₂;</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">6</span>x₁ <span class="op">+</span> <span class="fl">2</span>x₃]</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> Symbolics.<span class="fu">jacobian</span>(F, [x₁, x₂, x₃])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>3×3 Matrix{Num}:
  22  -2  6
